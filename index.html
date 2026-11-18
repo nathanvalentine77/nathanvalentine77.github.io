@@ -115,11 +115,12 @@ section { padding-block: 64px; border-top: 1px solid var(--rule); scroll-margin-
 
 /* Case files */
 .cases { display: grid; gap: 20px; }
-.case {
-  display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 28px;
-  background: var(--surface); border: 1px solid var(--rule); border-radius: 14px; padding: 28px;
-}
-@media (max-width: 820px) { .case { grid-template-columns: 1fr; padding: 22px; } }
+.case { background: var(--surface); border: 1px solid var(--rule); border-radius: 14px; }
+.case > details > summary { padding: 28px; }
+.case > details > summary:hover h3 { color: var(--fairway); }
+.case-body { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 28px; padding: 0 28px 28px; }
+.case-body > div > .finding:first-child { margin-top: 0; }
+@media (max-width: 820px) { .case > details > summary { padding: 22px; } .case-body { grid-template-columns: 1fr; padding: 0 22px 22px; } }
 .case h3 { font-size: 28px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; margin-top: 10px; }
 .case .q { margin-top: 12px; color: var(--muted); }
 .finding { margin-top: 18px; padding: 14px 16px; border-radius: 10px; background: var(--sand-soft); }
@@ -225,6 +226,12 @@ section { padding-block: 64px; border-top: 1px solid var(--rule); scroll-margin-
 .decisions { margin: 4px 0 0; padding-left: 20px; display: grid; gap: 10px; }
 .decisions li::marker { font: 500 13px var(--mono); color: var(--sand); }
 .decisions b { font-weight: 600; }
+/* Collapsible project cards */
+.toggle-sum { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.toggle-sum::-webkit-details-marker { display: none; }
+.toggle-sum::after { content: ""; flex: none; width: 10px; height: 10px; margin: 0 4px 4px 0; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); transition: transform .2s ease; }
+details[open] > .toggle-sum::after { transform: rotate(-135deg); margin-bottom: -4px; }
+summary:focus-visible { outline: 2px solid var(--fairway); outline-offset: 3px; border-radius: 10px; }
 
 /* Live embeds (GitHub Pages version) */
 .viz { grid-column: 1 / -1; border-top: 1px solid var(--rule); padding-top: 18px; display: grid; gap: 12px; }
@@ -339,10 +346,10 @@ footer { padding-block: 40px 56px; color: var(--muted); font-size: 14px; display
 
     <div class="cases">
       <article class="case">
+        <details>
+          <summary class="toggle-sum"><div><span class="kind">BUSI 336 · Honors research</span><h3>Brand New Strategy</h3><p class="q">How can a startup build brand awareness when it can't afford billboards, TV, or radio?</p></div></summary>
+          <div class="case-body">
         <div>
-          <span class="kind">BUSI 336 · Honors research</span>
-          <h3>Brand New Strategy</h3>
-          <p class="q">How can a startup build brand awareness when it can't afford billboards, TV, or radio?</p>
           <div class="finding">
             <span class="lbl">The move</span>
             <p><strong>A small budget doesn't have to mean a small brand.</strong> I built a four-part playbook (viral social content, founder networking, quality over spend, and an upfront brand framework) and applied it to 250 Threads, a real apparel startup with no following and little budget.</p>
@@ -356,12 +363,14 @@ footer { padding-block: 40px 56px; color: var(--muted); font-size: 14px; display
           </dl>
           <div class="tags"><span class="tag">Market research</span><span class="tag">Brand strategy</span><span class="tag">Presentation</span></div>
         </div>
+          </div>
+        </details>
       </article>
       <article class="case">
+        <details>
+          <summary class="toggle-sum"><div><span class="kind">ACCT 370 · Financial statement analysis</span><h3>Duolingo: Strong Earnings, Rich Valuation</h3><p class="q">Is Duolingo (NASDAQ: DUOL) as healthy as its brand suggests, and is the stock priced fairly?</p></div></summary>
+          <div class="case-body">
         <div>
-          <span class="kind">ACCT 370 · Financial statement analysis</span>
-          <h3>Duolingo: Strong Earnings, Rich Valuation</h3>
-          <p class="q">Is Duolingo (NASDAQ: DUOL) as healthy as its brand suggests, and is the stock priced fairly?</p>
           <div class="finding">
             <span class="lbl">The call</span>
             <p>Earnings are strong, with operating cash flow at 3.22× net income. The warning signs are real, though: a P/E of 172 against an industry average of 17, rising debt, and 81% of revenue from one source. My recommendation: keep investing, and diversify revenue before AI competition catches up.</p>
@@ -375,12 +384,14 @@ footer { padding-block: 40px 56px; color: var(--muted); font-size: 14px; display
           </dl>
           <div class="tags"><span class="tag">Excel</span><span class="tag">Financial modeling</span><span class="tag">Ratio analysis</span><span class="tag">Forecasting</span></div>
         </div>
+          </div>
+        </details>
       </article>
       <article class="case">
+        <details>
+          <summary class="toggle-sum"><div><span class="kind">MKTG 342 · Nonprofit marketing</span><h3>Pikes Peak Crime Stoppers</h3><p class="q">How can a local Crime Stoppers chapter reach people aged 16 to 45, who mostly don't know it exists?</p></div></summary>
+          <div class="case-body">
         <div>
-          <span class="kind">MKTG 342 · Nonprofit marketing</span>
-          <h3>Pikes Peak Crime Stoppers</h3>
-          <p class="q">How can a local Crime Stoppers chapter reach people aged 16 to 45, who mostly don't know it exists?</p>
           <div class="finding">
             <span class="lbl">The move</span>
             <p>Close three service gaps (customer, knowledge, and communication), then modernize the website and expand to TikTok and Nextdoor, with messaging tailored to each generation.</p>
@@ -394,6 +405,8 @@ footer { padding-block: 40px 56px; color: var(--muted); font-size: 14px; display
           </dl>
           <div class="tags"><span class="tag">Marketing strategy</span><span class="tag">Gap analysis</span><span class="tag">Competitive benchmarking</span></div>
         </div>
+          </div>
+        </details>
       </article>
     </div>
   </section>
@@ -406,10 +419,10 @@ footer { padding-block: 40px 56px; color: var(--muted); font-size: 14px; display
 
     <div class="cases">
       <article class="case">
+        <details>
+          <summary class="toggle-sum"><div><span class="kind">Tableau · Sports analytics</span><h3>PGA Tour Parity</h3><p class="q">How often does a different golfer win each week, and is the Tour getting more competitive or less?</p></div></summary>
+          <div class="case-body">
         <div>
-          <span class="kind">Tableau · Sports analytics</span>
-          <h3>PGA Tour Parity</h3>
-          <p class="q">How often does a different golfer win each week, and is the Tour getting more competitive or less?</p>
           <div class="finding">
             <span class="lbl">Finding</span>
             <p>Across 2007–2024, about three of every four events crowned a distinct winner. 2019 and 2021 were the most open seasons; 2009 was the most top-heavy.</p>
@@ -428,13 +441,15 @@ footer { padding-block: 40px 56px; color: var(--muted); font-size: 14px; display
           <button type="button" class="btn ghost viz-load">Explore the PGA Tour Parity dashboard here ↓</button>
           <div class="viz-frame"></div>
         </div>
+          </div>
+        </details>
       </article>
 
       <article class="case">
+        <details>
+          <summary class="toggle-sum"><div><span class="kind">Tableau · Market analysis</span><h3>Boston Airbnb Market</h3><p class="q">What kinds of homes make up Boston's Airbnb market, and where does a night cost the most?</p></div></summary>
+          <div class="case-body">
         <div>
-          <span class="kind">Tableau · Market analysis</span>
-          <h3>Boston Airbnb Market</h3>
-          <p class="q">What kinds of homes make up Boston's Airbnb market, and where does a night cost the most?</p>
           <div class="finding">
             <span class="lbl">Finding</span>
             <p>Apartments dominate the market, with more listings than every other property type combined. Average nightly prices range from about $25 to $313 depending on zip code.</p>
@@ -452,13 +467,15 @@ footer { padding-block: 40px 56px; color: var(--muted); font-size: 14px; display
           <button type="button" class="btn ghost viz-load">Explore the Boston Airbnb Market dashboard here ↓</button>
           <div class="viz-frame"></div>
         </div>
+          </div>
+        </details>
       </article>
 
       <article class="case">
+        <details>
+          <summary class="toggle-sum"><div><span class="kind">Tableau · Performance tracking</span><h3>Golf Scores</h3><p class="q">What actually drives a golf score down: practice over time, or the difficulty of the course?</p></div></summary>
+          <div class="case-body">
         <div>
-          <span class="kind">Tableau · Performance tracking</span>
-          <h3>Golf Scores</h3>
-          <p class="q">What actually drives a golf score down: practice over time, or the difficulty of the course?</p>
           <div class="finding">
             <span class="lbl">Finding</span>
             <p>Scores fell from well over 100 to around 80 over several years, and higher-slope courses consistently produced higher scores.</p>
@@ -476,13 +493,15 @@ footer { padding-block: 40px 56px; color: var(--muted); font-size: 14px; display
           <button type="button" class="btn ghost viz-load">Explore the Golf Scores dashboard here ↓</button>
           <div class="viz-frame"></div>
         </div>
+          </div>
+        </details>
       </article>
 
       <article class="case">
+        <details>
+          <summary class="toggle-sum"><div><span class="kind">Power BI · Internship work</span><h3>Healthcare Operations Dashboards</h3><p class="q">Where is Centra Health losing time in its operations, and how can the finance and operations teams see it in their KPIs?</p></div></summary>
+          <div class="case-body">
         <div>
-          <span class="kind">Power BI · Internship work</span>
-          <h3>Healthcare Operations Dashboards</h3>
-          <p class="q">At Centra Health, I build Power BI and Excel dashboards that track financial and operational KPIs for the finance and operations teams.</p>
           <div class="finding">
             <span class="lbl">What it supports</span>
             <p>Finding where operations lose time, so the teams can fix scheduling and process gaps instead of just reporting on them.</p>
@@ -495,6 +514,8 @@ footer { padding-block: 40px 56px; color: var(--muted); font-size: 14px; display
           </dl>
           <div class="tags"><span class="tag">Power BI</span><span class="tag">Excel</span><span class="tag">KPI design</span></div>
         </div>
+          </div>
+        </details>
       </article>
     </div>
   </section>
