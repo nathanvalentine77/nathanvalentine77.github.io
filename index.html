@@ -80,6 +80,7 @@ nav ul { list-style: none; display: flex; gap: 22px; margin: 0; padding: 0; font
 nav ul a { text-decoration: none; color: var(--muted); }
 nav ul a:hover { color: var(--ink); }
 @media (max-width: 640px) { nav ul { gap: 14px; font-size: 14px; } nav ul li.hide-sm { display: none; } }
+@media (max-width: 430px) { nav ul li.hide-xs { display: none; } nav ul { gap: 11px; } nav .wrap { gap: 10px; } .mark { font-size: 16px; white-space: nowrap; } }
 
 /* Hero */
 .hero { padding-block: 72px 40px; display: grid; gap: 28px; }
@@ -145,6 +146,12 @@ section { padding-block: 64px; border-top: 1px solid var(--rule); scroll-margin-
 .app h3 { font-size: 24px; font-weight: 600; letter-spacing: -0.02em; }
 .status { display: inline-flex; align-items: center; gap: 7px; font: 500 12px/1 var(--mono); color: var(--muted); }
 .status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--sand); }
+.status.live::before { background: var(--fairway); }
+.app-text { display: grid; gap: 14px; align-content: center; }
+.app.has-shots { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 36px; }
+.shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.shots img { width: 100%; height: auto; display: block; border-radius: 12px; border: 1px solid var(--rule); }
+@media (max-width: 820px) { .app.has-shots { grid-template-columns: 1fr; gap: 22px; } }
 .app.next { background: transparent; border-style: dashed; }
 
 /* Music */
@@ -248,9 +255,10 @@ footer { padding-block: 40px 56px; color: var(--muted); font-size: 14px; display
   <div class="wrap">
     <a class="mark" href="#top">Nathan Valentine<span>.</span></a>
     <ul>
-      <li><a href="#business">Business</a></li>
+      <li class="hide-xs"><a href="#business">Business</a></li>
       <li><a href="#strategy">Strategy</a></li>
       <li class="hide-sm"><a href="#work">Data</a></li>
+      <li><a href="#apps">Apps</a></li>
       <li class="hide-sm"><a href="#experience">Experience</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
@@ -261,7 +269,7 @@ footer { padding-block: 40px 56px; color: var(--muted); font-size: 14px; display
   <header class="hero">
     <span class="eyebrow">Entrepreneur · Strategy · Continuous improvement</span>
     <h1>I build things, then <em>make them better.</em></h1>
-    <p class="lede">I'm Nathan. I started my first business in 2019 and grew revenue <strong>538%</strong> before stepping back for college. Now I study <strong>Business Administration and Data Analysis</strong> at Liberty University and intern at <strong>Centra Health</strong>, looking for ways to make operations run better. I'll dig into the details whenever they help, but I'm always watching where we're headed.</p>
+    <p class="lede">I'm Nathan. I started my first business in 2019 and grew revenue <strong>538%</strong> before stepping back for college. Now I study <strong>Business Administration and Data Analysis</strong> at Liberty University. I spent the second half of 2026 as a data analysis intern at <strong>Centra Health</strong>, and in January 2027 I join <strong>EDM</strong> as a supply chain intern. I'll dig into the details whenever they help, but I'm always watching where we're headed.</p>
     <div class="cta">
       <a class="btn primary" href="#business">See my work ↓</a>
       <a class="btn ghost" href="Nathan_Valentine_Resume.pdf" target="_blank" rel="noopener">Résumé (PDF) ↗</a>
@@ -472,20 +480,30 @@ footer { padding-block: 40px 56px; color: var(--muted); font-size: 14px; display
 
       <article class="case">
         <details>
-          <summary class="toggle-sum"><div><span class="kind">Power BI · Internship work</span><h3>Healthcare Operations Dashboards</h3><p class="q">Where is Centra Health losing time in its operations, and how can the finance and operations teams see it in their KPIs?</p></div></summary>
+          <summary class="toggle-sum"><div><span class="kind">Excel &amp; Power BI · Internship, Jul – Dec 2026</span><h3>Centra Health: Surgical Operations &amp; Pricing</h3><p class="q">How can a health system see which surgical departments, facilities, and prices need attention, without hours of manual reporting?</p></div></summary>
           <div class="case-body">
         <div>
           <div class="finding">
-            <span class="lbl">What it supports</span>
-            <p>Finding where operations lose time, so the teams can fix scheduling and process gaps instead of just reporting on them.</p>
+            <span class="lbl">What it changed</span>
+            <p>Automating the surgeon report saves about 12 hours of manual work every month. In 2027, leadership plans to update prices for most of the plastic surgery procedures I studied.</p>
+          </div>
+          <div class="finding">
+            <span class="lbl">Four of the ten projects</span>
+            <ol class="decisions">
+              <li><b>Price against the market.</b> I benchmarked 40+ plastic surgery procedures against Virginia competitors and local, regional, and national averages, then recommended a price range for each.</li>
+              <li><b>Automate the report.</b> I connected a 16-KPI surgeon comparison to the company's Power BI data source, so it refreshes itself every month.</li>
+              <li><b>Build the dashboard.</b> I designed an Excel dashboard from scratch that tracks 48 KPIs for each of 6 surgical departments. Surgeons enter the data and operations leadership uses it for oversight.</li>
+              <li><b>Compare the facilities.</b> I used Power Query to standardize income statements from 6 facilities, each in its own format, so revenue, staffing (FTEs), and physician productivity (wRVUs) can be compared side by side.</li>
+            </ol>
           </div>
         </div>
         <div class="meta">
           <dl>
-            <dt>Partners</dt><dd>Operations and Finance teams</dd>
-            <dt>Focus</dt><dd>Performance trends, process and scheduling inefficiencies</dd>
+            <dt>Reported to</dt><dd>Senior Director of Practice Operations</dd>
+            <dt>Scale</dt><dd>Data on 550+ surgeons across 6 surgical departments and 6 facilities</dd>
+            <dt>Also built</dt><dd>Referral trend and payer-mix analysis, a schedule fairness review for 30+ surgeons, and an HR change tracker</dd>
           </dl>
-          <div class="tags"><span class="tag">Power BI</span><span class="tag">Excel</span><span class="tag">KPI design</span></div>
+          <div class="tags"><span class="tag">Excel</span><span class="tag">Power BI</span><span class="tag">Power Query</span><span class="tag">Pricing analysis</span><span class="tag">KPI design</span></div>
         </div>
           </div>
         </details>
@@ -497,13 +515,22 @@ footer { padding-block: 40px 56px; color: var(--muted); font-size: 14px; display
   <section id="apps" aria-labelledby="apps-h">
     <div class="sec-head">
       <h2 id="apps-h">Apps</h2>
-      <p>New ideas I'm building, each one aimed at a problem I've run into myself.</p>
+      <p>Ideas I take from problem to product, each one aimed at something I've run into myself.</p>
     </div>
     <div class="apps">
-      <article class="app">
-        <span class="status">In development</span>
-        <h3>WayMark</h3>
-        <p>A canvas for travel enthusiasts to record their trips: the places they visit, the milestones they reach, and the memories they make along the way.</p>
+      <article class="app has-shots">
+        <div class="app-text">
+        <span class="status live">Live on the App Store</span>
+        <h3>Waymark: so far</h3>
+        <p>A canvas for travel enthusiasts to record their trips: the places they visit, the milestones they reach, and the memories they make along the way. It builds the logbook from your photos, laying out each stop and drawing the route between them.</p>
+        <p>I built it in just over two months and had 27 people sign up for early access before the December 2026 launch.</p>
+        <div class="tags"><span class="tag">SwiftUI</span><span class="tag">Claude Code</span><span class="tag">iPhone</span><span class="tag">Free</span></div>
+        <div class="cta"><a class="btn primary" href="https://apps.apple.com/us/app/waymark-so-far/id6838442475" target="_blank" rel="noopener">View on the App Store ↗</a></div>
+        </div>
+        <div class="shots">
+          <img src="waymark-map.jpg" alt="Waymark map screen: 16 of 50 states visited, with routes from five road trips drawn across a U.S. map and 5,963 miles driven." width="640" height="1391" loading="lazy">
+          <img src="waymark-trip.jpg" alt="Waymark trip screen: a seven-day Highway 1 road trip with numbered stops on a map, 1,769 miles across 5 states." width="640" height="1391" loading="lazy">
+        </div>
       </article>
     </div>
   </section>
@@ -515,9 +542,14 @@ footer { padding-block: 40px 56px; color: var(--muted); font-size: 14px; display
     </div>
     <ol class="exp">
       <li>
-        <span class="when">Jul 2026 – now</span>
+        <span class="when">Jan – Aug 2027</span>
+        <div><h3>Supply Chain Intern</h3><span class="org">Electronic Design &amp; Manufacturing (EDM) · Lynchburg, VA</span></div>
+        <p>Starting January 18. I'll analyze purchasing and inventory data from the ERP system, build reports for the supply chain team, and use spreadsheets and AI tools to automate repetitive work, correct data issues, and document processes.</p>
+      </li>
+      <li>
+        <span class="when">Jul – Dec 2026</span>
         <div><h3>Data Analysis Intern</h3><span class="org">Centra Health · Lynchburg, VA</span></div>
-        <p>Building Power BI and Excel dashboards for financial and operational KPIs, and finding process and scheduling improvements with the operations and finance teams.</p>
+        <p>Completed ten analytics projects for the Senior Director of Practice Operations. Automated reporting to save about 12 hours a month, priced 40+ procedures against the market, and built a KPI dashboard for 6 surgical departments.</p>
       </li>
       <li>
         <span class="when">2019 – 2025</span>
@@ -525,9 +557,9 @@ footer { padding-block: 40px 56px; color: var(--muted); font-size: 14px; display
         <p>Grew a residential lawn care business 538% and generated $44k+ in revenue. Won 48 customers door to door, built the website, ran marketing and the books, and led a team of three.</p>
       </li>
       <li>
-        <span class="when">Apr 2024 – now</span>
+        <span class="when">Apr 2024 – Aug 2026</span>
         <div><h3>Member Attendant</h3><span class="org">Flying Horse Golf Club · Colorado Springs, CO</span></div>
-        <p>Serving 100+ members a day and coordinating tee times with the pro shop to keep play moving.</p>
+        <p>Served 100+ members a day and coordinated tee times with the pro shop to keep play moving.</p>
       </li>
     </ol>
   </section>
@@ -565,15 +597,15 @@ footer { padding-block: 40px 56px; color: var(--muted); font-size: 14px; display
     <div class="about">
       <div class="bio">
         <p>I'm at my best looking at the whole picture: where a business is now, where it should be, and what it takes to get there. Then I keep improving the plan as I go. I don't mind getting into the weeds, as long as the work is moving us closer to the goal.</p>
-        <p>That started with Quality Lawnscapes in Colorado Springs. Now I'm in the Honors College at Liberty University, interning at Centra Health, and building apps on the side. Outside of work I lead worship and release music, and I spent two years coaching kids at First Tee Golf.</p>
+        <p>That started with Quality Lawnscapes in Colorado Springs. Now I'm in the Honors College at Liberty University, moving from healthcare analytics at Centra Health to supply chain at EDM, and building apps on the side. Outside of work I lead worship and release music, and I spent two years coaching kids at First Tee Golf.</p>
         <p class="verse">"All hard work brings a profit, but mere talk leads only to poverty." Proverbs 14:23</p>
       </div>
       <div class="skills">
         <img class="headshot" src="headshot.jpg" alt="Nathan Valentine" width="640" height="800">
         <h3>Tools</h3>
-        <div class="tags"><span class="tag">Tableau</span><span class="tag">Power BI</span><span class="tag">Excel</span></div>
+        <div class="tags"><span class="tag">Tableau</span><span class="tag">Power BI</span><span class="tag">Excel</span><span class="tag">Power Query</span></div>
         <h3>Certifications</h3>
-        <div class="tags"><span class="tag">Tableau Data Analyst (Nov 2026)</span><span class="tag">Google AI Essentials (Nov 2026)</span><span class="tag">Excel Intermediate</span></div>
+        <div class="tags"><span class="tag">Tableau Desktop Foundations (Nov 2026)</span><span class="tag">Excel Intermediate</span></div>
         <h3>Strengths</h3>
         <div class="tags"><span class="tag">Entrepreneurship</span><span class="tag">Strategic planning</span><span class="tag">Continuous improvement</span><span class="tag">Financial analysis</span><span class="tag">Client relations</span></div>
       </div>
@@ -583,7 +615,7 @@ footer { padding-block: 40px 56px; color: var(--muted); font-size: 14px; display
   <section id="contact" aria-labelledby="contact-h">
     <div class="sec-head">
       <h2 id="contact-h">Let's talk</h2>
-      <p>I'm looking for strategy, business operations, and analyst roles where I can help a team set direction and keep getting better. Email or LinkedIn is the fastest way to reach me.</p>
+      <p>I'm looking for strategy, business operations, and analyst roles where I can help a team set direction and keep getting better. I can start full time after my EDM internship ends in August 2027. Email or LinkedIn is the fastest way to reach me.</p>
     </div>
     <div class="contact">
       <div class="row email"><span class="addr" id="email">nathanrvalentine@gmail.com</span><button type="button" class="copy" id="copy-email">Copy email</button></div>
